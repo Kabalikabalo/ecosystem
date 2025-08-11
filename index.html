@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Ecosystem Simulation - Enhanced</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Interactive Ecosystem Simulation</h1>
+            <p>Watch predators and prey evolve in a dynamic ecosystem with plants and trails</p>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <h3>🌱 Environment</h3>
+                <div class="control-item">
+                    <label for="plantGrowth">Plant Growth Rate</label>
+                    <div class="slider-container">
+                        <input type="range" id="plantGrowth" class="slider" min="0.001" max="1.0" step="0.001" value="0.02">
+                        <span class="slider-value">0.020</span>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="plantEnergy">Plant Nutrition</label>
+                    <div class="slider-container">
+                        <input type="range" id="plantEnergy" class="slider" min="1" max="80" step="0.1" value="3">
+                        <span class="slider-value">3.0</span>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="initialPlantDensity">Initial Plant Density</label>
+                    <div class="slider-container">
+                        <input type="range" id="initialPlantDensity" class="slider" min="0.01" max="1.0" step="0.005" value="0.05">
+                        <span class="slider-value">0.050</span>
+                    </div>
+                </div>
+
+                <div class="reseed-controls">
+                    <h4>🌱 Plant Reseeding</h4>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="autoReseedEnabled" class="checkbox" checked>
+                        <label for="autoReseedEnabled">Auto-reseed plants</label>
+                    </div>
+                    <div class="control-item">
+                        <label for="reseedThreshold">Reseed Threshold (%)</label>
+                        <div class="slider-container">
+                            <input type="range" id="reseedThreshold" class="slider" min="0.01" max="1.0" step="0.01" value="0.25">
+                            <span class="slider-value">25%</span>
+                        </div>
+                    </div>
+                    <div class="control-item">
+                        <label for="reseedTarget">Reseed Target (%)</label>
+                        <div class="slider-container">
+                            <input type="range" id="reseedTarget" class="slider" min="0.01" max="1.0" step="0.005" value="0.05">
+                            <span class="slider-value">5%</span>
+                        </div>
+                    </div>
+                    <div class="control-item">
+                        <label for="reseedCooldown">Reseed Cooldown (ticks)</label>
+                        <div class="slider-container">
+                            <input type="range" id="reseedCooldown" class="slider" min="1" max="1000" step="10" value="100">
+                            <span class="slider-value">100</span>
+                        </div>
+                    </div>
+                    <button class="btn reseed" onclick="manualReseed()">Manual Reseed</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>🌈 Trails & Visuals</h3>
+                <div class="control-item">
+                    <label for="trailFollow">Trail Following</label>
+                    <div class="slider-container">
+                        <input type="range" id="trailFollow" class="slider" min="0" max="1.0" step="0.01" value="0.1">
+                        <span class="slider-value">0.10</span>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="trailDecay">Trail Decay Rate</label>
+                    <div class="slider-container">
+                        <input type="range" id="trailDecay" class="slider" min="0" max="1.0" step="0.01" value="0.85">
+                        <span class="slider-value">0.85</span>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="trailBlurSigma">Trail Blur</label>
+                    <div class="slider-container">
+                        <input type="range" id="trailBlurSigma" class="slider" min="0.1" max="2.0" step="0.1" value="0.9">
+                        <span class="slider-value">0.9</span>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="trailDeposit">Trail Intensity</label>
+                    <div class="slider-container">
+                        <input type="range" id="trailDeposit" class="slider" min="0.1" max="3.0" step="0.1" value="1.0">
+                        <span class="slider-value">1.0</span>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="agentRadius">Agent Size</label>
+                    <div class="slider-container">
+                        <input type="range" id="agentRadius" class="slider" min="2" max="16" step="1" value="4">
+                        <span class="slider-value">4</span>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="blurSigmaDisplay">Display Blur</label>
+                    <div class="slider-container">
+                        <input type="range" id="blurSigmaDisplay" class="slider" min="0.1" max="2.0" step="0.1" value="0.8">
+                        <span class="slider-value">0.8</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>🧬 Evolution</h3>
+                <div class="control-item">
+                    <label for="mutationRate">Mutation Rate</label>
+                    <div class="slider-container">
+                        <input type="range" id="mutationRate" class="slider" min="0.0" max="1.0" step="0.01" value="0.2">
+                        <span class="slider-value">0.20</span>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="reproduceEnergy">Reproduction Threshold</label>
+                    <div class="slider-container">
+                        <input type="range" id="reproduceEnergy" class="slider" min="0" max="300" step="5" value="80">
+                        <span class="slider-value">80</span>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="reproduceCost">Reproduction Cost</label>
+                    <div class="slider-container">
+                        <input type="range" id="reproduceCost" class="slider" min="0" max="300" step="5" value="40">
+                        <span class="slider-value">40</span>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="moveCost">Move Cost</label>
+                    <div class="slider-container">
+                        <input type="range" id="moveCost" class="slider" min="0" max="30" step="0.1" value="1.0">
+                        <span class="slider-value">1.0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>⚔️ Combat & Safety</h3>
+                <div class="control-item">
+                    <label for="combatRange">Combat Range</label>
+                    <div class="slider-container">
+                        <input type="range" id="combatRange" class="slider" min="0.5" max="10" step="0.1" value="1">
+                        <span class="slider-value">1.0</span>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="energyTransfer">Energy Transfer</label>
+                    <div class="slider-container">
+                        <input type="range" id="energyTransfer" class="slider" min="0.0" max="1" step="0.05" value="1">
+                        <span class="slider-value">1.00</span>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="newbornSafeTicks">Newborn Protection</label>
+                    <div class="slider-container">
+                        <input type="range" id="newbornSafeTicks" class="slider" min="10" max="100" step="5" value="40">
+                        <span class="slider-value">40</span>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="huntMinAge">Min Hunter Age</label>
+                    <div class="slider-container">
+                        <input type="range" id="huntMinAge" class="slider" min="1" max="10" step="1" value="1">
+                        <span class="slider-value">1</span>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="kinImmunityTicks">Kin Immunity Period</label>
+                    <div class="slider-container">
+                        <input type="range" id="kinImmunityTicks" class="slider" min="100" max="1500" step="50" value="800">
+                        <span class="slider-value">800</span>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="kinRepulsionRadius">Kin Repulsion Range</label>
+                    <div class="slider-container">
+                        <input type="range" id="kinRepulsionRadius" class="slider" min="2" max="12" step="1" value="6">
+                        <span class="slider-value">6</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>🎮 Simulation</h3>
+                <div class="control-item">
+                    <label for="populationSize">Initial Population</label>
+                    <div class="slider-container">
+                        <input type="range" id="populationSize" class="slider" min="50" max="300" step="10" value="120">
+                        <span class="slider-value">120</span>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="populationCapFactor">Population Cap Multiplier</label>
+                    <div class="slider-container">
+                        <input type="range" id="populationCapFactor" class="slider" min="1.5" max="5.0" step="0.1" value="2.0">
+                        <span class="slider-value">2.0</span>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="predBound">Predator Threshold</label>
+                    <div class="slider-container">
+                        <input type="range" id="predBound" class="slider" min="0.1" max="0.9" step="0.05" value="0.5">
+                        <span class="slider-value">0.50</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="keyboard-hints">
+                <strong>Keyboard Controls:</strong><br>
+                Space - Pause/Resume<br>
+                R - Reset Simulation<br>
+                + / - - Speed Control<br>
+                P - Manual Plant Reseed
+            </div>
+        </div>
+
+        <div class="simulation-area">
+            <div class="canvas-container">
+                <canvas id="gameCanvas" width="600" height="600"></canvas>
+            </div>
+            <div class="simulation-controls">
+                <button class="btn reset" onclick="resetSimulation()">Reset (R)</button>
+                <button class="btn pause" id="pauseBtn" onclick="togglePause()">Pause (Space)</button>
+                <button class="btn speed" onclick="changeSpeed(-1)">Slower (-)</button>
+                <button class="btn speed" onclick="changeSpeed(1)">Faster (+)</button>
+                <button class="btn reseed" onclick="manualReseed()">Reseed Plants (P)</button>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value predator" id="predatorCount">0</div>
+                    <div class="stat-label">Predators</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value prey" id="preyCount">0</div>
+                    <div class="stat-label">Prey</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value plants" id="plantCount">0</div>
+                    <div class="stat-label">Plants</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value population" id="totalPop">0</div>
+                    <div class="stat-label">Total Pop</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="chartCanvas" width="350" height="200"></canvas>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #ff6b6b;"></div>
+                    <span>Predators (High Predation)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #4ecdc4;"></div>
+                    <span>Prey (Low Predation)</span>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <div><strong>Time:</strong> <span id="timeDisplay">0</span></div>
+                <div><strong>Speed:</strong> <span id="speedDisplay">1.0x</span></div>
+                <div><strong>Status:</strong> <span id="statusDisplay">Running</span></div>
+                <div><strong>Plant Coverage:</strong> <span id="plantCoverage">0.0%</span></div>
+                <div><strong>Mean Chase:</strong> <span id="meanChase">0.00</span></div>
+                <div><strong>Mean Predation:</strong> <span id="meanPredation">0.00</span></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🔬 Enhanced Ecosystem Simulation - All features from Python version with beautiful web interface!</p>
+        </div>
+    </div>
+
+    <script src="simulation.js"></script>
+</body>
+</html>
